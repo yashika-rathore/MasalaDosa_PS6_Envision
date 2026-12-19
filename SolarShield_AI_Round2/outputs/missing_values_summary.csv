@@ -1,0 +1,9 @@
+column,unit,missing_count,missing_pct,number_of_missing_stretches,longest_missing_stretch_hours
+solar_wind_speed,km/s,721,0.748,126,28
+proton_density,cm⁻³,862,0.894,154,28
+imf_bz_gsm,nT,432,0.448,47,28
+magnetic_field,nT,406,0.421,46,28
+flow_pressure,nPa,870,0.902,158,28
+proton_temperature,K,768,0.796,166,28
+kp_raw,,0,0.0,0,0
+dst,nT,0,0.0,0,0

@@ -1,0 +1,8 @@
+column,unit,min,max,q1,q3,beyond_1.5_IQR_count,beyond_3_IQR_count,pct_of_3_IQR_values_in_Elevated_or_Storm,treatment
+solar_wind_speed,km/s,256.0,1092.0,354.0,480.0,1902,50,94.0,kept (flagged only)
+proton_density,cm⁻³,0.1,137.2,3.3,8.0,5299,1710,48.4,kept (flagged only)
+imf_bz_gsm,nT,-42.2,31.3,-1.6,1.4,4553,911,69.3,kept (flagged only)
+magnetic_field,nT,0.5,68.9,3.9,6.9,4579,1187,80.5,kept (flagged only)
+flow_pressure,nPa,0.04,55.89,1.17,2.41,5929,2152,78.2,kept (flagged only)
+proton_temperature,K,3802.0,3381460.0,36514.0,120926.25,4842,1199,72.9,kept (flagged only)
+dst,nT,-406.0,71.0,-18.0,0.0,4060,1054,95.9,kept (flagged only)

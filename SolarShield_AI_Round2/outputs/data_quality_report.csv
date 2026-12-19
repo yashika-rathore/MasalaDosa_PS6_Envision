@@ -1,0 +1,35 @@
+group,check,result,status,detail
+Structure,Required columns present,10/10,PASS,
+Structure,Columns in the original CSV,11,INFO,"timestamp, solar_wind_speed, proton_density, imf_bz_gsm, magnetic_field, flow_pressure, proton_temperature, kp_raw, dst, storm, year"
+Time,Rows in the original CSV,96432,INFO,
+Time,First timestamp (UTC),2015-01-01 00:00:00+00:00,INFO,
+Time,Last timestamp (UTC),2025-12-31 23:00:00+00:00,INFO,
+Time,Timestamps carry a UTC marker,True,PASS,Every timestamp in the CSV ends in +00:00 (UTC).
+Time,Unparseable timestamps,0,PASS,
+Time,Duplicate timestamps,0,PASS,Duplicates would be dropped (first kept).
+Time,Rows already in chronological order,True,PASS,
+Time,Expected hourly rows for this date range,96432,INFO,
+Time,Rows present,96432,PASS,
+Time,Time steps that are not exactly 1 hour,0,PASS,Largest gap between rows: 0 days 01:00:00
+Time,'year' column agrees with timestamp,0,PASS,Number of rows where they disagree.
+Kp,kp_raw values that are not valid OMNI Kp codes,0,PASS,"Valid codes are 0, 3, 7, 10 ... 87, 90."
+Kp,Kp range after dividing by 10,0.0 to 9.0,PASS,Kp scale runs 0 to 9.
+Kp,Largest difference between kp_raw/10 and exact thirds,0.0333,INFO,"kp_raw/10 is the project convention. Codes such as 23 stand for 2+ (2.33), so 2.3 is a rounded value."
+Kp,3-hour blocks containing more than one Kp value,0,PASS,Kp is published every 3 hours; the hourly table repeats the same value.
+Kp,Distinct 3-hour Kp intervals,32144,INFO,
+Storm label,Rows where 'storm' disagrees with Kp >= 5,0,PASS,
+Storm label,Rows with storm = 1,2232,INFO,
+Storm label,Rows with Kp >= 5 (recomputed),2232,INFO,
+Missing data,Total missing cells in measurement columns,4059,INFO,"See missing_values_summary.csv. Missing values are left empty, never replaced with 0."
+Missing data,Rows with every measurement present,95416,INFO,98.95% of rows
+Dst,Dst range (nT),-406 to 71,INFO,
+Dst,Hours with Dst <= -50 nT,3075,INFO,
+Dst,Hours with Dst <= -100 nT,394,INFO,
+Outliers,Unusual values,"flagged, not removed",INFO,See outlier_summary.csv. Extreme values can be real during storms.
+Categories,Hours classified Quiet,76872,INFO,79.72%
+Categories,Hours classified Elevated,17328,INFO,17.97%
+Categories,Hours classified Storm,2232,INFO,2.31%
+Round 1 comparison,rows: recomputed vs figure quoted in the brief,96432 vs 96432,PASS,Recomputed from the CSV. The brief's figure is only a cross-check.
+Round 1 comparison,storm_hours: recomputed vs figure quoted in the brief,2232 vs 2232,PASS,Recomputed from the CSV. The brief's figure is only a cross-check.
+Round 1 comparison,storm_pct: recomputed vs figure quoted in the brief,2.31 vs 2.31,PASS,Recomputed from the CSV. The brief's figure is only a cross-check.
+Round 1 comparison,dst_min: recomputed vs figure quoted in the brief,-406 vs -406,PASS,Recomputed from the CSV. The brief's figure is only a cross-check.
